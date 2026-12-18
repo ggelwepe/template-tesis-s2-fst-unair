@@ -1,0 +1,491 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% FILE INIT / ENVIRONMENT LaTeX
+% Versi diperbaiki:
+% - Paket duplikat dihapus
+% - caption tidak dipanggil dua kali
+% - \newfloat{program} hanya didefinisikan sekali
+% - ditambahkan amssymb agar \mathbb dapat digunakan
+% - subfig diganti subcaption agar environment subfigure dapat digunakan
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%=====================================================
+% Bahasa, encoding, dan ukuran halaman
+% Panduan FST UNAIR 2024:
+% - margin isi: atas 4 cm, kiri 4 cm (termasuk 1 cm penjilidan),
+%   bawah 3 cm, kanan 3 cm; nomor halaman bawah 1.5 cm dari tepi
+%=====================================================
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+% Times New Roman untuk seluruh naskah (teks + matematika)
+\usepackage{mathptmx}
+\usepackage[top=4cm,left=4cm,right=3cm,bottom=3cm,headheight=17pt,footskip=15mm]{geometry}
+
+% =====================================================
+% Gambar, tabel, warna, dan layout
+% =====================================================
+\usepackage{graphicx}
+\usepackage{epsfig}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{lscape}
+\usepackage{pdflscape}
+\usepackage{rotating}
+\usepackage{float}
+\usepackage{morefloats}
+\usepackage[export]{adjustbox}
+\usepackage{wrapfig}
+\usepackage{multicol}
+\usepackage{ragged2e}
+
+% =====================================================
+% Caption dan subfigure
+% =====================================================
+\usepackage[labelfont=bf]{caption}
+\usepackage{subcaption}
+
+% Panduan: judul tabel di ATAS tabel (title case), judul gambar di
+% BAWAH gambar (title case, tebal). Ukuran huruf mengikuti teks (12 pt).
+% Panduan: judul tabel di ATAS tabel (title case), judul gambar di
+% BAWAH gambar (title case, tebal). Ukuran huruf mengikuti teks (12 pt).
+\captionsetup{labelfont=normal,labelsep=period,font=normalsize,skip=15pt}
+\captionsetup[figure]{font={bf},labelfont=bf,position=bottom}
+\captionsetup[table]{position=top}
+
+\DeclareCaptionLabelSeparator{none}{}
+\renewcommand{\figurename}{Gambar}
+\renewcommand{\tablename}{Tabel}
+
+% =====================================================
+% Matematika
+% =====================================================
+\usepackage[fleqn]{amsmath}
+\usepackage{amssymb}
+\usepackage{nccmath}
+
+% =====================================================
+% Algoritma dan kode program
+% =====================================================
+\usepackage[ruled,lined,commentsnumbered,linesnumbered]{algorithm2e}
+\usepackage{algpseudocode}
+\usepackage{listings}
+\renewcommand{\lstlistingname}{Kode}
+
+\floatstyle{boxed}
+\newfloat{program}{thp}{lop}
+\floatname{program}{Program}
+
+% =====================================================
+% Daftar gambar, daftar tabel, daftar lampiran
+% =====================================================
+\usepackage{tocloft}
+% Penomoran entri daftar (Gambar/Tabel X.Y)
+\renewcommand{\cftfigpresnum}{Gambar~}
+\renewcommand{\cftfigaftersnum}{.}
+\setlength{\cftfignumwidth}{2.5cm}
+
+\renewcommand{\cfttabpresnum}{Tabel~}
+\renewcommand{\cfttabaftersnum}{.}
+\setlength{\cfttabnumwidth}{2cm}
+
+% Gaya judul daftar mengikuti acuan: tebal, rata tengah
+\renewcommand{\cfttoctitlefont}{\hfill\large\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftloftitlefont}{\hfill\large\bfseries}
+\renewcommand{\cftafterloftitle}{\hfill}
+\renewcommand{\cftlottitlefont}{\hfill\large\bfseries}
+\renewcommand{\cftafterlottitle}{\hfill}
+
+% DAFTAR LAMPIRAN (tocloft versi ini tak punya
+% \listofappendices; dibuat manual dari berkas .loa)
+\newcommand{\listappendixname}{DAFTAR LAMPIRAN}
+\makeatletter
+\newcommand{\listofappendices}{\@starttoc{loa}}
+\makeatother
+
+% =====================================================
+% Format teks dan halaman
+% =====================================================
+\usepackage{fancyvrb}
+% Panduan: naskah isi 2 (dua) spasi; abstrak & daftar pustaka 1 spasi
+\usepackage[doublespacing]{setspace}
+
+\usepackage{type1cm}
+\usepackage{lettrine}
+\usepackage{enumitem}
+\usepackage{ulem}
+\usepackage[final]{pdfpages}
+\usepackage{titlesec}
+\usepackage{afterpage}
+\usepackage{lipsum}
+\usepackage{changepage}
+\usepackage{hyphenat}
+
+% =====================================================
+% Header, footer, patch, indeks, dan utilitas
+% =====================================================
+\usepackage{makeidx}
+\makeindex
+\usepackage{fancyhdr}
+\usepackage{etoolbox}
+\usepackage{ifthen}
+\usepackage{eso-pic}
+\usepackage{url}
+
+% =====================================================
+% Sitasi dan hyperlink
+% Mode APA sederhana: author-year dengan tanda kurung.
+% Contoh:
+%   \citep{key} -> (Nama, Tahun)
+%   \citet{key} -> Nama (Tahun)
+% Gunakan bibliographystyle apalike pada file formatbibliography.tex.
+% =====================================================
+\usepackage[authoryear,round]{natbib}
+\usepackage[bookmarksnumbered,pdfborder={0 0 0}]{hyperref}
+\usepackage[pageref]{backref}
+% pdfauthor diisi saat begin document agar macro NamaMahasiswa terisi
+\AtBeginDocument{\hypersetup{pdfauthor={\NamaMahasiswa}}}
+
+% =====================================================
+% Environment khusus
+% =====================================================
+% Sampul FST UNAIR memakai Times New Roman, bukan Helvetica
+\newenvironment{FontCover}{\rmfamily}{\par}
+
+\newenvironment{Kondisi}
+{\par\vspace{\abovedisplayskip}\noindent
+	\tabularx{\columnwidth}{>{$}l<{$} @{${}:{}$} >{\raggedright\arraybackslash}X}}
+{\endtabularx\par\vspace{\belowdisplayskip}}
+
+\newenvironment{Kondisi2}
+{\par\vspace{\abovedisplayskip}\noindent
+	\tabularx{\columnwidth}{>{$}l<{$} @{${}:{}$} >{\raggedright\arraybackslash}X}}
+{\endtabularx\par\vspace{\belowdisplayskip}}
+
+\newenvironment{conditions}
+{\par\vspace{\abovedisplayskip}\noindent
+	\tabularx{\columnwidth}{>{$}l<{$} @{${}={}$} >{\raggedright\arraybackslash}X}}
+{\endtabularx\par\vspace{\belowdisplayskip}}
+
+% =====================================================
+% Format chapter, section, subsection
+% =====================================================
+\makeatletter
+\patchcmd{\ttlh@hang}{\parindent\z@}{\parindent\z@\leavevmode}{}{}
+\patchcmd{\ttlh@hang}{\noindent}{}{}{}
+\makeatother
+
+% Panduan FST UNAIR:
+% - Judul bab: kapital semua, tebal (14 pt), simetris di tengah awal
+%   halaman baru, 1 spasi; jarak judul bab ke teks 2 x 1,5 lines
+% - Sub-bab (1.1): tebal, title case, dari margin kiri, tanpa titik
+% - Sub-sub-bab (1.1.1) ke bawah: TIDAK tebal
+\titleformat{\chapter}[display]
+{\bfseries\large\centering\singlespacing}
+{\chapterlabelname{} \thechapter}
+{3\baselineskip}
+{}
+[\vspace{2\baselineskip}]
+
+% Versi tanpa nomor (\chapter*): judul di tengah (KATA PENGANTAR,
+% ABSTRAK, DAFTAR ISI, dst.); DAFTAR PUSTAKA dioverride rata kiri
+% di file utama sesuai panduan
+\titleformat{name=\chapter,numberless}[display]
+{\bfseries\large\centering\singlespacing}
+{}{0ex}
+{}
+[\vspace{2\baselineskip}]
+
+\titlespacing*{\chapter}{0pt}{-4ex}{0pt}
+
+\titleformat{\section}
+{\bfseries\normalsize}
+{\thesection}
+{1ex}
+{}
+
+\titleformat{\subsection}
+{\normalsize}
+{\thesubsection}
+{1ex}
+{}
+
+\titleformat{\subsubsection}
+{\normalsize}
+{\thesubsubsection}
+{1ex}
+{}
+
+\titleformat{\paragraph}
+{\normalsize}
+{\theparagraph}
+{1ex}
+{}
+
+\titlespacing{\section}{0pt}{0pt}{1ex}
+\titlespacing{\subsection}{0pt}{0pt}{1ex}
+\titlespacing{\subsubsection}{0pt}{0pt}{1ex}
+
+% =====================================================
+% Penomoran dan hyphenation
+% =====================================================
+\setcounter{secnumdepth}{5}
+% Entri bab di DAFTAR ISI: "CHAPTER 1 TITLE" (lewat tocloft)
+\renewcommand{\cftchappresnum}{\chapterlabelname{} }%
+\setlength{\cftchapnumwidth}{6.5em}
+\hyphenation{meng-gerak-kan mem-per-kenal-kan pe-ri-la-ku di-je-las-kan mem-bu-tuh-kan me-ne-rap-kan}
+
+% =====================================================
+% Halaman sengaja dikosongkan
+% =====================================================
+\def\kosong{
+	\vspace*{\fill}
+	\begin{center}\textit{Halaman ini sengaja dikosongkan}\end{center}
+	\vfill
+}
+
+\patchcmd{\cleardoublepage}{\hbox{}}{\kosong}{}{}
+
+% =====================================================
+% Backref sitasi
+% =====================================================
+\renewcommand*{\backreflastsep}{, }
+\renewcommand*{\backreftwosep}{, }
+\renewcommand*{\backref}[1]{}
+
+% =====================================================
+% Header dan footer
+% =====================================================
+% Panduan FST UNAIR 2024 (Bab 6.C.1):
+% - Bagian awal : angka Romawi kecil di TENGAH BAWAH; halaman sebelum
+%   Kata Pengantar dihitung tapi nomornya tidak ditampilkan
+% - Bagian isi  : angka Arab di kanan atas; halaman pembuka bab di
+%   tengah bawah
+% - Lampiran    : tengah bawah
+% (Running footer gaya acuan 2022 dihapus karena tidak diminta panduan)
+\fancypagestyle{unairfront}{%
+	\fancyhf{}%
+	\renewcommand{\headrulewidth}{0pt}%
+	\fancyfoot[C]{\thepage}}
+\fancypagestyle{unairisi}{%
+	\fancyhf{}%
+	\renewcommand{\headrulewidth}{0pt}%
+	\fancyhead[R]{\thepage}}
+\fancypagestyle{plain}{%
+	\fancyhf{}%
+	\renewcommand{\headrulewidth}{0pt}%
+	\fancyfoot[C]{\thepage}}
+\pagestyle{unairisi}
+\patchcmd{\chapter}{empty}{plain}{}{}
+
+% =====================================================
+% Boolean
+% =====================================================
+\newboolean{PembimbingDua}
+\setboolean{PembimbingDua}{false}
+
+\newboolean{bThesis}
+\setboolean{bThesis}{true}
+
+\newboolean{PembimbingTiga}
+\setboolean{PembimbingTiga}{false}
+
+\newboolean{PengujiTiga}
+\setboolean{PengujiTiga}{false}
+
+\newboolean{PengujiSatu}
+\setboolean{PengujiSatu}{false}
+
+\newboolean{PengujiDua}
+\setboolean{PengujiDua}{false}
+
+\newboolean{PengujiEmpat}
+\setboolean{PengujiEmpat}{false}
+
+\newboolean{Nomenklatur}
+\setboolean{Nomenklatur}{false}
+
+% Etiket pada sampul: TESIS / USULAN PENELITIAN
+\newcommand{\sampulLabel}{TESIS}
+
+% Label "BAB"/"CHAPTER" untuk judul bab dan daftar isi
+\newcommand{\chapterlabelname}{BAB}
+
+% Judul pendek untuk running footer (default: kosong)
+\newcommand{\JdTesisPendek}{}
+\newcommand{\JudulSingkat}[1]
+{
+	\renewcommand{\JdTesisPendek}{#1}
+}
+
+% Untuk blok bawah sampul gaya acuan:
+% "MASTER OF ..., FACULTY OF ... AIRLANGGA UNIVERSITY, SURABAYA, INDONESIA"
+\newcommand{\GelarAkademik}[1]
+{
+	\newcommand{\gelarAkademik}{#1}
+}
+\newcommand{\InstitusiInggris}[1]
+{
+	\newcommand{\univEng}{#1}
+}
+
+% =====================================================
+% Perintah khusus data tesis
+% =====================================================
+\renewcommand{\em}[1]{\textit{#1}}
+\renewcommand{\emph}[1]{\textit{#1}}
+
+\newcommand{\Mahasiswa}[2]{
+	\newcommand{\NamaMahasiswa}{#1}
+	\newcommand{\NrpMahasiswa}{#2}
+}
+
+\newcommand{\PembimbingSatu}[2]
+{
+	\newcommand{\PbSatu}{#1}
+	\newcommand{\NipPbSatu}{#2}
+}
+
+\newcommand{\PembimbingDua}[2]{
+	\setboolean{PembimbingDua}{true}
+	\newcommand{\PbDua}{#1}
+	\newcommand{\NipPbDua}{#2}
+}
+
+\newcommand{\PembimbingTiga}[2]{
+	\setboolean{PembimbingTiga}{true}
+	\newcommand{\PbTiga}{#1}
+	\newcommand{\NipPbTiga}{#2}
+}
+
+\newcommand{\PengujiSatu}[2]
+{
+	\setboolean{PengujiSatu}{true}
+	\newcommand{\PjSatu}{#1}
+	\newcommand{\NipPjSatu}{#2}
+}
+
+\newcommand{\PengujiDua}[2]
+{
+	\setboolean{PengujiDua}{true}
+	\newcommand{\PjDua}{#1}
+	\newcommand{\NipPjDua}{#2}
+}
+
+\newcommand{\PengujiTiga}[2]
+{
+	\setboolean{PengujiTiga}{true}
+	\newcommand{\PjTiga}{#1}
+	\newcommand{\NipPjTiga}{#2}
+}
+
+\newcommand{\PengujiEmpat}[2]
+{
+	\setboolean{PengujiEmpat}{true}
+	\newcommand{\PjEmpat}{#1}
+	\newcommand{\NipPjEmpat}{#2}
+}
+
+\newcommand{\KaDep}[2]
+{
+	\newcommand{\NmKaDep}{#1}
+	\newcommand{\NipKaDep}{#2}
+}
+
+\newcommand{\CoverFooter}[1]
+{
+	\newcommand{\bdk}{#1}
+}
+
+\newcommand{\Judul}[1]
+{
+	\newcommand{\JdTesis}{#1}
+}
+
+\newcommand{\TanggalUjian}[1]
+{
+	\newcommand{\TglUjian}{#1}
+}
+
+\newcommand{\PeriodeWisuda}[1]
+{
+	\newcommand{\PerWisuda}{#1}
+}
+
+\newcommand{\Fakultas}[1]
+{
+	\newcommand{\fak}{#1}
+}
+
+% Program Studi (dipakai pada sampul, pengesahan, penguji, dan abstrak)
+\newcommand{\ProgramStudi}[1]
+{
+	\newcommand{\Dep}{#1}
+}
+
+% Tahun pengajuan naskah untuk sampul & abstrak
+\newcommand{\Tahun}[1]
+{
+	\newcommand{\Thn}{#1}
+}
+
+\newcommand{\ggGelar}{xxxx}
+\newcommand{\pPengesahan}{xxxxxxxx}
+
+\newcommand{\Gelar}[1]
+{
+	\renewcommand{\ggGelar}{#1}
+}
+
+\newcommand{\tsss}{Tesis disusun untuk memenuhi salah satu syarat memperoleh gelar}
+
+\newcommand{\prop}{USULAN PENELITIAN}
+
+\newcommand{\Tesis}[1]
+{
+	\renewcommand{\tsss}{Tesis disusun untuk memenuhi salah satu syarat memperoleh gelar}
+	\renewcommand{\pPengesahan}{LEMBAR PENGESAHAN TESIS}
+	\renewcommand{\sampulLabel}{TESIS}
+	\setboolean{bThesis}{true}
+	\renewcommand{\ggGelar}{#1}
+}
+
+\newcommand{\ProposalTesis}
+{
+	\renewcommand{\prop}{USULAN PENELITIAN}
+	\renewcommand{\sampulLabel}{USULAN PENELITIAN}
+	\renewcommand{\pPengesahan}{LEMBAR PENGESAHAN USULAN PENELITIAN}
+	\setboolean{bThesis}{false}
+}
+
+\newboolean{JudulTesisEng}
+\setboolean{JudulTesisEng}{false}
+
+\newcommand{\JudulEng}[1]
+{
+	\setboolean{JudulTesisEng}{true}
+	\newcommand{\JdTesisEng}{#1}
+}
+
+\newcommand{\TempatUjian}[1]
+{
+	\newcommand{\bTempatUjian}{#1}
+}
+
+\newcommand{\HariUjian}[1]
+{
+	\newcommand{\bHariUjian}{#1}
+}
+
+\newcommand{\DaftarRiwayatHidup}{\input{./lib/formatCV.tex}}
+
+% =====================================================
+% Toleransi overfull hbox
+% =====================================================
+\tolerance=9999
+\emergencystretch=10pt
+\hyphenpenalty=10000
+\exhyphenpenalty=100

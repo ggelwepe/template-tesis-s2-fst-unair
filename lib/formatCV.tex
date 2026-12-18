@@ -1,0 +1,18 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Lampiran / biodata penulis. Bagian akhir: nomor halaman
+% angka Arab di TENGAH BAWAH (PANDUAN Bab 6.C.1.g & G).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\titlespacing*{\chapter}{0pt}{0ex}{5ex}
+\appendix
+% Label bab lampiran menjadi "LAMPIRAN A", bukan "BAB A"
+\titleformat{name=\chapter}[display]%
+	{\bfseries\large\centering\singlespacing}%
+	{LAMPIRAN \thechapter}%
+	{3\baselineskip}%
+	{}%
+	[\vspace{2\baselineskip}]
+\pagestyle{plain}
+\input{./ubah/DaftarRiwayatHidup}
+% Entri untuk DAFTAR LAMPIRAN
+\addcontentsline{loa}{chapter}{BIODATA PENULIS}
+\cleardoublepage

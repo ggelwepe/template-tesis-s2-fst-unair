@@ -1,0 +1,45 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SAMPUL LUAR - mengikuti contoh acuan (tesis FST UNAIR):
+% label (THESIS) -> judul 18pt bold kapital -> logo (4-6 cm,
+% berwarna) -> nama & NIM (tidak tebal) -> blok institusi
+% kapital tebal + tahun. Nomor halaman & footer aktif.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newgeometry{top=4cm,bottom=3cm,left=4cm,right=3cm}
+\thispagestyle{empty}
+\begin{FontCover}
+	\begin{center}
+		\begin{spacing}{1.5}
+		{\large\bfseries\sampulLabel}\\[3ex]
+		{\fontsize{18}{25}\selectfont\bfseries\MakeUppercase{\JdTesis}}
+		\end{spacing}
+	\end{center}
+
+	\vfill
+
+	% Lambang Universitas Airlangga (diameter 4-6 cm, berwarna)
+	\begin{center}
+		\includegraphics[width=5.5cm,keepaspectratio]{lib/LogoUNAIR}
+	\end{center}
+
+	\vfill
+
+	\begin{center}
+		\begin{spacing}{1.5}
+		{\normalsize\NamaMahasiswa}\\[2.25ex]
+		NIM. \NrpMahasiswa
+		\end{spacing}
+	\end{center}
+
+	\vfill
+
+	\begin{center}
+		\begin{spacing}{1.5}
+		{\large\bfseries%
+		PROGRAM STUDI \MakeUppercase{\Dep}\\
+		\MakeUppercase{\fak}\\
+		UNIVERSITAS AIRLANGGA\\
+		\Thn}
+		\end{spacing}
+	\end{center}
+\end{FontCover}
+\restoregeometry

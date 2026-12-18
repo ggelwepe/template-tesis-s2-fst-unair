@@ -1,0 +1,123 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% FILE INI JANGAN DI UBAH ATAU MODIFIKASI
+% Urutan bagian awal mengikuti contoh acuan
+% (tesis FST UNAIR Biomedis) + Panduan 2024:
+%   i    sampul luar
+%   ii   sampul dalam / halaman judul
+%   iii  lembar pengesahan (approval certificate)
+%   iv   lembar panitia penguji (examiners sheet)
+%   v    pernyataan orisinalitas
+%   vi   kata pengantar (preface)
+%   ..   abstrak, abstract, daftar isi, daftar
+%        gambar, daftar tabel, daftar singkatan,
+%        daftar lampiran
+% Nomor Romawi kecil di kanan atas, terlihat di
+% semua halaman (sama seperti contoh acuan).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\normalsize
+\pagenumbering{roman}
+\pagestyle{unairfront}
+\singlespacing
+\hyphenpenalty=1000
+\tolerance=1000
+\emergencystretch=2.5em
+
+% Sampul luar (i)
+\input{lib/cover.tex}
+\cleardoublepage
+
+% Sampul dalam / halaman judul (ii)
+\addcontentsline{toc}{chapter}{HALAMAN JUDUL}
+\input{lib/cover4.tex}
+\cleardoublepage
+
+% Lembar pengesahan (iii)
+\addcontentsline{toc}{chapter}{LEMBAR PENGESAHAN}
+\input{lib/pengesahan.tex}
+\cleardoublepage
+
+% Lembar panitia penguji (iv)
+\addcontentsline{toc}{chapter}{LEMBAR PANITIA PENGUJI}
+\input{lib/penguji.tex}
+\cleardoublepage
+
+% Halaman pernyataan orisinalitas (v)
+\ifthenelse{\boolean{bThesis}}
+{
+	\chapter*{PERNYATAAN ORISINALITAS TESIS}
+	\addcontentsline{toc}{chapter}{PERNYATAAN ORISINALITAS TESIS}
+	\thispagestyle{empty}
+
+	\begin{spacing}{1.5}
+		Dengan ini saya menyatakan bahwa isi keseluruhan Tesis saya dengan judul \textbf{\JdTesis} adalah benar-benar hasil karya intelektual mandiri, diselesaikan tanpa menggunakan bahan-bahan yang tidak diijinkan dan bukan merupakan karya pihak lain yang saya akui sebagai karya sendiri.
+
+		Semua referensi yang dikutip maupun dirujuk telah ditulis secara lengkap pada daftar pustaka. Apabila ternyata pernyataan ini tidak benar, saya bersedia menerima sanksi sesuai peraturan yang berlaku.
+
+		\hspace{30ex}Surabaya, \today
+
+		\vspace{10ex}
+
+		\hspace{35ex}\underline{\NamaMahasiswa}
+
+		\hspace{35ex}NIM: \NrpMahasiswa
+	\end{spacing}
+}
+{}
+\cleardoublepage
+
+% Kata pengantar (vi)
+\addcontentsline{toc}{chapter}{KATA PENGANTAR}
+\input{ubah/pengantar}
+\cleardoublepage
+
+% Abstrak
+\input{ubah/abstrak}
+\cleardoublepage
+\ifthenelse{\boolean{JudulTesisEng}}
+{
+	\input{ubah/abstrakEng}
+}{}
+\cleardoublepage
+
+% Daftar isi
+\renewcommand*\contentsname{DAFTAR ISI}
+\titlespacing*{\chapter}{0pt}{0ex}{0ex}
+\tableofcontents
+\cleardoublepage
+
+% Daftar tabel (urutan sesuai Panduan 2024: tabel mendahului gambar)
+\renewcommand*\listtablename{DAFTAR TABEL}
+\addcontentsline{toc}{chapter}{\listtablename}
+\titlespacing*{\chapter}{0pt}{0ex}{0ex}
+\listoftables
+\cleardoublepage
+
+% Daftar gambar
+\renewcommand*\listfigurename{DAFTAR GAMBAR}
+\addcontentsline{toc}{chapter}{\listfigurename}
+\titlespacing*{\chapter}{0pt}{0ex}{0ex}
+\listoffigures
+\cleardoublepage
+
+% Daftar singkatan / nomenklatur
+\addcontentsline{toc}{chapter}{DAFTAR SINGKATAN}
+\input{ubah/nomenklatur}
+\cleardoublepage
+
+% Daftar lampiran
+\addcontentsline{toc}{chapter}{\listappendixname}
+\titlespacing*{\chapter}{0pt}{0ex}{0ex}
+\chapter*{\listappendixname}
+\listofappendices
+\cleardoublepage
+
+% ============================
+% BAGIAN ISI (Panduan 2024)
+% Nomor Arab kanan atas; halaman pembuka bab di
+% tengah bawah (style plain pada \chapter).
+% ============================
+\pagestyle{unairisi}
+\pagenumbering{arabic}
+
+% Indent paragraf baru: 6 ketukan / 1,5 cm
+\setlength{\parindent}{1.5cm}

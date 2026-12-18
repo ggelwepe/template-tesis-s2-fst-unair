@@ -1,0 +1,153 @@
+%*********************************
+%Format telah disesuaikan sesuai *
+%Panduan Penyusunan Naskah       *
+%Proposal Tesis dan Tesis S2     *
+%Fakultas Sains dan Teknologi    *
+%Universitas Airlangga (2024)    *
+%*********************************
+ \documentclass[12pt, a4paper, bahasa]{report}
+%\documentclass[12pt, a4paper]{report}
+
+\title{Buku Tesis}
+\input{./lib/init_APA.tex}
+
+%************************************
+% 1. JENIS BUKU
+%    Pilih Salah Satu
+%************************************
+\Tesis{Magister Sains (M.Si)}
+%\ProposalTesis
+%***************************
+
+
+%*******************************
+% 2. PROGRAM STUDI, TAHUN, & BLOK SAMPUL BAWAH (gaya acuan:
+%    "MASTER OF BIOMEDICAL ENGINEERING, FACULTY OF SCIENCE
+%     AND TECHNOLOGY AIRLANGGA UNIVERSITY, SURABAYA, INDONESIA")
+%*******************************
+\ProgramStudi{S2 Teknik Biomedis}   % contoh: S2 Teknik Biomedis / S2 Informatika / S2 Fisika
+\Tahun{2025}
+% (opsional, untuk sampul gaya acuan berbahasa Inggris:
+%  \GelarAkademik{Master of Biomedical Engineering} dan
+%  \InstitusiInggris{Faculty of Science and Technology Airlangga University, Surabaya, Indonesia})
+%*******************************
+
+%*******************************
+%  3. Judul Tesis / Usulan
+%     Penelitian (maks. 20 kata)
+%-------------------------------
+% Tulislah Judul Dalam Bahasa Indonesia
+\Judul{JUDUL TESIS ATAU USULAN PENELITIAN DALAM BAHASA INDONESIA}
+% Judul pendek (opsional; hanya terpakai jika running footer dihidupkan lagi)
+\JudulSingkat{JUDUL TESIS PENDEK ...}
+% Tulislah Judul Dalam Bahasa Inggris
+\JudulEng{TITLE OF THE THESIS OR RESEARCH PROPOSAL IN ENGLISH}
+%************************************
+% 4. Identitas Mahasiswa
+% Format :\Mahasiswa{Nama}{NIM}
+%------------------------------------
+\Mahasiswa{Nama mahasiswa}{0000000}
+%************************************
+% 5. Waktu Dan Ruang Ujian
+%    (untuk proposal/ujian)
+%------------------------------------
+%Tanggal Ujian
+\TanggalUjian{1 Juni 2019}
+% Perioda wisuda
+\PeriodeWisuda{September 2019}
+%Hari ujian dan Tempat Ujian
+\HariUjian{Senin}
+\TempatUjian{Ruang B204}
+
+
+%************************************
+%6. Identitas Pembimbing
+%   Pembimbing Utama + Pendamping
+%   Format : \PembimbingXXX{Nama}{Nip}
+%-----------------------------------
+\PembimbingSatu{Dr. Nama Pembimbing Utama}{000000000000000}
+\PembimbingDua{Dr. Nama Pembimbing Pendamping}{000000000000000}
+%\PembimbingTiga{Prof. Nama Lain}{NIP}
+
+%************************************
+% 7. Identitas Penguji
+%     Ditampilkan di LEMBAR PANITIA PENGUJI
+%     (Examiners Sheet, gaya contoh acuan)
+%     Format : \PengujiXXX{Nama}{Nip}
+%-------------------------
+\PengujiSatu{Dr. Nama Penguji Pertama}{000000000000000}
+\PengujiDua{Dr. Nama Penguji Kedua}{000000000000000}
+\PengujiTiga{Dr. Nama Penguji Ketiga}{000000000000000}
+\PengujiEmpat{Dr. Nama Penguji Keempat}{000000000000000}
+
+%************************************
+% 8. Identitas Fakultas -----------
+\Fakultas{Fakultas Sains dan Teknologi}
+%************************************
+% 9. Identitas Koordinator Prodi
+%-----------------------------------
+\KaDep{Prof. Nama Koordinator Program Studi}{000000000000000}
+%***********************************
+% Catatan: Program Studi sudah didefinisikan
+% di \ProgramStudi{...} pada bagian 2.
+%**********************************
+%File Penting Yang Dapat di Edit:
+%**********************************
+%Abstrak :
+%        ->\ubah\abstrak.tex
+%Abstrak Bhs Inggris :
+%        ->\ubah\abstrakEng.tex
+%Kata Penggantar :
+%        ->\ubah\pengantar.tex
+%Daftar Singkatan :
+%        ->\ubah\nomenklatur.tex
+%Database Daftar Pustaka
+%        ->\ubah\pustaka.bib
+%DaftarRiwayatHidup (Lampiran)
+%        ->\ubah\DaftarRiwayatHidup.tex
+%----------------------------------
+%**********************************
+%Dokumen Utama
+%----------------------------------
+\begin{document}
+\input{./lib/TataLetak.tex}
+% Naskah isi: 2 (dua) spasi sesuai panduan
+\begin{doublespacing}
+	\input{./bab1/bab1}
+	\cleardoublepage
+	\input{./bab2/bab2}
+	\cleardoublepage
+	\input{./bab3/bab3}
+	% BAB 4 (hasil) dan BAB 5 (kesimpulan) hanya untuk TESIS;
+	% proposal berhenti sampai BAB 3 (metode)
+	\ifthenelse{\boolean{bThesis}}
+	{
+		\cleardoublepage
+		\input{./bab4/bab4}
+		\cleardoublepage
+		\input{./bab5/bab5}
+	}
+	{}
+	%Bab Lain bisa ditambah disini
+\end{doublespacing}
+
+
+% ==============================
+% DAFTAR PUSTAKA
+% (APA style; judul rata kiri
+%  di bagian atas halaman)
+% ==============================
+\cleardoublepage
+\titleformat{name=\chapter,numberless}[hang]{\bfseries\large}{}{0pt}{\raggedright}
+\renewcommand{\bibname}{DAFTAR PUSTAKA}
+\addcontentsline{toc}{chapter}{DAFTAR PUSTAKA}
+\titlespacing*{\chapter}{0pt}{0ex}{5ex}
+
+\bibliographystyle{apalike}
+\bibliography{./ubah/pustaka.bib}
+\cleardoublepage
+
+%Daftar Riwayat Hidup (Lampiran)
+%    ->\ubah\DaftarRiwayatHidup.tex
+\DaftarRiwayatHidup
+\end{document}

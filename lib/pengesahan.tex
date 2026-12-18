@@ -1,0 +1,59 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% LEMBAR PENGESAHAN - tata letak mengikuti contoh acuan
+% (blok Judul/Mahasiswa/NIM di kiri, kolom persetujuan di
+% kanan), istilah mengikuti Panduan FST UNAIR 2024.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\thispagestyle{empty}
+\begin{center}
+	{\large\bfseries\pPengesahan}
+\end{center}
+\vspace{1ex}
+
+\begin{spacing}{1.15}
+\begin{minipage}[t]{0.42\textwidth}
+	\bfseries
+	Judul:
+\end{minipage}%
+\begin{minipage}[t]{0.55\textwidth}
+	\MakeUppercase{\JdTesis}
+\end{minipage}
+
+\vspace{2.5ex}
+\begin{minipage}[t]{0.42\textwidth}
+	\bfseries
+	Mahasiswa:
+\end{minipage}%
+\begin{minipage}[t]{0.55\textwidth}
+	\NamaMahasiswa
+\end{minipage}
+
+\vspace{2.5ex}
+\begin{minipage}[t]{0.42\textwidth}
+	\bfseries
+	NIM:
+\end{minipage}%
+\begin{minipage}[t]{0.55\textwidth}
+	\NrpMahasiswa
+\end{minipage}
+
+\vspace{4ex}
+\begin{center}
+	\ifthenelse{\boolean{bThesis}}
+	{TESIS INI TELAH DISETUJUI:}
+	{USULAN PENELITIAN INI TELAH DISETUJUI:}\\[1.5ex]
+	TANGGAL: \TglUjian\\[2.5ex]
+	\underline{\textbf{PEMBIMBING UTAMA}}\\[7ex]
+	\PbSatu\\[1ex]
+	NIP. \NipPbSatu\\[2.5ex]
+	\underline{\textbf{PEMBIMBING PENDAMPING}}\\[7ex]
+	\ifthenelse{\boolean{PembimbingDua}}
+	{\PbDua\\[1ex]
+	NIP. \NipPbDua}
+	{~\\[1ex]
+	~}\\[2.5ex]
+	\underline{\textbf{Mengetahui, Koordinator Program Studi \MakeUppercase{\Dep}}}\\[7ex]
+	\NmKaDep\\[1ex]
+	NIP. \NipKaDep
+\end{center}
+\end{spacing}
+% halaman baru ditangani \cleardoublepage di TataLetak

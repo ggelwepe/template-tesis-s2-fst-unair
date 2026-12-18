@@ -1,0 +1,34 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% LEMBAR PANITIA PENGUJI - mengikuti contoh acuan
+% (Thesis Examiners Sheet), istilah Indonesia: judul kapital
+% tebal, pernyataan "telah diperiksa dan dinilai" rata
+% tengah, tanggal, daftar penguji bernomor rata kiri.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\thispagestyle{empty}
+\begin{center}
+	{\large\bfseries\ifthenelse{\boolean{bThesis}}{LEMBAR PANITIA PENGUJI}{LEMBAR PANITIA PENILAI USULAN PENELITIAN}}
+\end{center}
+\vspace{6ex}
+
+\begin{center}
+	\ifthenelse{\boolean{bThesis}}
+	{Tesis ini telah diperiksa dan dinilai\\
+	oleh dewan penguji Fakultas Sains dan Teknologi\\
+	Universitas Airlangga, Surabaya, Indonesia}
+	{Usulan Penelitian ini telah diperiksa\\
+	oleh dewan penguji Fakultas Sains dan Teknologi\\
+	Universitas Airlangga, Surabaya, Indonesia}\\[4ex]
+	Tanggal: \TglUjian
+\end{center}
+\vspace{6ex}
+
+\begin{flushleft}
+	\textbf{Penguji:}
+\end{flushleft}
+\begin{enumerate}[leftmargin=2.5em]
+	\ifthenelse{\boolean{PengujiSatu}}{\item \PjSatu}{}
+	\ifthenelse{\boolean{PengujiDua}}{\item \PjDua}{}
+	\ifthenelse{\boolean{PengujiTiga}}{\item \PjTiga}{}
+	\ifthenelse{\boolean{PengujiEmpat}}{\item \PjEmpat}{}
+\end{enumerate}
+% halaman baru ditangani \cleardoublepage di TataLetak

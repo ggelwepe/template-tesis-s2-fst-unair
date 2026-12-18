@@ -1,0 +1,51 @@
+%% Minimal Indonesian language definition for babel (legacy .ldf format)
+%% Created locally because texlive-lang-indonesian is not installed on this system.
+\ProvidesLanguage{indonesian}
+        [2019/01/01 v1.0 Minimal Indonesian support for babel (local)]
+
+\LdfInit\CurrentOption{date\CurrentOption}
+\ifx\l@indonesian\@undefined
+  \ifx\l@bahasa\@undefined
+    \@nopatterns{Indonesian}
+    \adddialect\l@indonesian0
+  \else
+    \let\l@indonesian\l@bahasa
+  \fi
+\fi
+\ifx\l@bahasa\@undefined
+  \adddialect\l@bahasa\l@indonesian
+\fi
+
+\providehyphenmins{\CurrentOption}{\tw@\thr@@}
+\@namedef{captions\CurrentOption}{%
+  \def\prefacename{Kata Pengantar}%
+  \def\refname{Daftar Pustaka}%
+  \def\bibname{Daftar Pustaka}%
+  \def\abstractname{Abstrak}%
+  \def\chaptername{BAB}%
+  \def\appendixname{Lampiran}%
+  \def\contentsname{DAFTAR ISI}%
+  \def\listfigurename{DAFTAR GAMBAR}%
+  \def\listtablename{DAFTAR TABEL}%
+  \def\indexname{INDEKS}%
+  \def\figurename{Gambar}%
+  \def\tablename{Tabel}%
+  \def\partname{Bagian}%
+  \def\enclname{lamp.}%
+  \def\ccname{Tembusan}%
+  \def\headtoname{Kepada}%
+  \def\pagename{Halaman}%
+  \def\seename{lihat}%
+  \def\alsoname{lihat juga}%
+  \def\proofname{Bukti}%
+  \def\glossaryname{Glosarium}%
+  }
+\@namedef{date\CurrentOption}{%
+  \def\today{\number\day~\ifcase\month\or
+    Januari\or Februari\or Maret\or April\or Mei\or Juni\or
+    Juli\or Agustus\or September\or Oktober\or November\or
+    Desember\fi\space\number\year}}
+\@namedef{extras\CurrentOption}{}
+\@namedef{noextras\CurrentOption}{}
+\ldf@finish\CurrentOption
+\endinput
